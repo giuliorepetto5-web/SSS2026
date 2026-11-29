@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: sb_backend
+    expose:
+      - 8000
+
+  frontend:
+    image: sb_frontend
+    expose:
+      - 80
+
+  reverse-proxy:
+    image: sb_reverse-proxy
+    ports:
+      - "80:80"
+    depends_on:
+      - "backend"
+      - "frontend"
