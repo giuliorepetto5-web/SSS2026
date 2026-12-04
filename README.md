@@ -51,6 +51,15 @@ Una volta eseguiti i comandi si possono vedere backend e frontend ai link:
 - http://localhost:8080 (frontend)
 - http://localhost:8080/api/docs (backend)
 
+## Lez 09 - Jenkins
+
+Per svolgere l'esercitazione su Jenkins:
+
+1. Ho installato Jenkins seguendo le istruzioni del link fornito;
+2. Ho creato jenkins/Jenkinsfile in cui ho definito la pipeline per la build del backend e del frontend dell'esercitazione su Dockercompose
+3. Al link http://localhost:8080 ho creato una pipeline di tipo _script from SCM_ a cui ho linkato la mia stessa repository https://github.com/giuliorepetto5-web/SSS2026;
+4. Compilando la pipeline e osservando il console output ho verificato che tutto funzionasse correttamente.
+
 ## Lez 10 - Keycloak
 
 Per svolgere l'esercitazione su Keycloak:
