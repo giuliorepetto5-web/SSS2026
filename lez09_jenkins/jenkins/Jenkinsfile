@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build-backend') {
+            steps {
+                dir('lez08_microservizi_dockercompose/backend') {
+                    sh 'docker build -t sb_backend .'
+                }
+            }
+        }
+
+        stage('Build frontend') {
+            steps {
+                dir('lez08_microservizi_dockercompose/frontend') {
+                    sh 'docker build -t sb_frontend .'
+                }
+            }
+        }
+    }
+}
