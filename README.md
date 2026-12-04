@@ -14,8 +14,7 @@ Per svolgere l'esercitazione su git:
 ## Lez 05 - Docker CLI & Dockerfile
 
 Per svolgere l'esercitazione su Docker:
-    
-0. Mi sono spostato su un branch separato dal main;
+
 1. Ho creato la cartella in cui mettere i file (Dockerfile e index.html);
 2. Ho creato i file Dockerfile e index.html;
 3. Ho eseguito un commit;
@@ -32,10 +31,10 @@ In questa repository ho inserito i Dockerfile modificati aggiungendo la clonazio
 Per svolgere l'esercitazione su Docker Compose:
 
 1. Ho creato le tre cartelle per backend, frontend e reverse proxy;
-2. Ho copiato i Dockerfile dell'esercitazione 06 e creato quello per il reverse proxy con nginx;
+2. Ho creato i Dockerfile per il backend, il frontend e il reverse proxy con nginx;
 3. Ho creato le immagini corrispondenti ai Dockerfile tramite i comandi:  
 
-    ```docker
+    ```
     docker build -t sb_backend ./backend
 
     docker build -t sb_frontend ./frontend
@@ -44,8 +43,24 @@ Per svolgere l'esercitazione su Docker Compose:
     ```
 4. Infine ho creato il file .yaml che crea lo stack di container con il comando (eseguito nella cartella lez08):
 
-    ```docker
+    ```
     docker compose up
     ```
 
-Nota: Per svolgere l'esercitazione ho lavorato in un ramo separato al main su cui poi ho attuato il merging
+Una volta eseguiti i comandi si possono vedere backend e frontend ai link:
+- http://localhost:8080 (frontend)
+- http://localhost:8080/api/docs (backend)
+
+## Lez 10 - Keycloak
+
+Per svolgere l'esercitazione su Keycloak:
+
+1. Ho copiato i Dockerfile per backend, frontend e reverse proxy dell'esercitazione su Docker Compose, modificando BE e FE in modo che clonassero il branch develop della repo di SomeBankingApp tramite il comando `git clone -b develop https://github.com/mmenapace/SomeBankingApp.git`;
+2. Ho copiato la cartella keycloak dalla repository, assieme al file banking-reaml.json e ho creato il file .env contenente la password per il mio admin tramite il template fornito:
+    ```
+    KEYCLOAK_ADMIN_USER=<user>
+    KEYCLOAK_ADMIN_PASSWORD=<password>
+    ```
+3. Ho creato docker-compose.yaml, molto simile a quello dell'esercitazioe su docker compose ma con l'aggiunta del servizio keycloak, la modifica della porta del reverse proxy da 8080 a 4200 per rispettare le specifiche di banking-reaml.json, e l'utilizzo di build anzichè image per backend, frontend e proxy;
+4. Ho lanciato il comando `docker compose up --build` e sono andato al link http://localhost:8080/admin in cui ho inserito username e password specificati in .env;
+5. Una volta loggato da admin ho aggiunto nel reaml banking un utente, impostando per esso anche una password, e tramite queste nuove credenziali mi sono loggato al servizio trammite il link http://localhost:4200.

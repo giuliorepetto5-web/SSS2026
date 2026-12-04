@@ -9,3 +9,4 @@ WORKDIR /app/SomeBankingApp/backend
 RUN echo "\nfastapi" >> ./requirements.txt
 RUN pip install -r requirements.txt
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--root-path", "/api"]
+# aggiungo --root-path /api per permettere al backend di trovare openapi.json
